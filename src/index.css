@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+/*
+ * Visual identity
+ * White pages, navy ink, one cobalt accent for actions and links.
+ * Display: Bricolage Grotesque. Text and Arabic: Readex Pro.
+ */
+@theme {
+  --font-display: "Bricolage Grotesque Variable", "Readex Pro", system-ui, sans-serif;
+  --font-sans: "Readex Pro", system-ui, sans-serif;
+
+  --color-page: #ffffff;
+  --color-mist: #f3f5f9;
+  --color-ink: #0f1a2e;
+  --color-slate: #525d70;
+  --color-line: #e1e6ee;
+  --color-cobalt: #2743b8;
+  --color-cobalt-dark: #1d3392;
+  --color-navy: #13203d;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-cobalt);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cobalt);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .wrap {
+    padding-inline: 2.5rem;
+  }
+}
+
+.link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+
+.link:hover {
+  color: var(--color-cobalt);
+  text-decoration-color: currentColor;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 3rem;
+  padding-inline: 1.4rem;
+  border-radius: 10px;
+  font-weight: 500;
+  font-size: 0.98rem;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.btn-primary {
+  background: var(--color-cobalt);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--color-cobalt-dark);
+}
+
+.btn-outline {
+  border: 1px solid var(--color-ink);
+  color: var(--color-ink);
+}
+
+.btn-outline:hover {
+  background: var(--color-ink);
+  color: #fff;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 3.8vw, 2.9rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.chip {
+  display: inline-block;
+  border-radius: 999px;
+  background: var(--color-mist);
+  border: 1px solid var(--color-line);
+  padding: 0.2rem 0.7rem;
+  font-size: 0.85rem;
+  color: var(--color-ink);
+}
+
+/* Bullet lists in project and experience text. */
+.list > li {
+  position: relative;
+  padding-left: 1.15rem;
+}
+
+.list > li + li {
+  margin-top: 0.6rem;
+}
+
+.list > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.68em;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--color-cobalt);
+}
+
+/* The one moment of motion: the name settles in on load. */
+@keyframes from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-0.3em);
+  }
+}
+
+
+.name-latin {
+  animation: from-left 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .name-latin {
+    animation: none;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 60;
+  background: var(--color-ink);
+  color: #fff;
+  padding: 0.5rem 0.85rem;
+  font-size: 0.9rem;
+  border-radius: 8px;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
