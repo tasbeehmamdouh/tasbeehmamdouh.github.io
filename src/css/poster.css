@@ -1,0 +1,70 @@
+/* ---- Lettering in a grid ---- */
+.stretch { display: grid; position: relative; touch-action: pan-y; }
+.stretch .row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); min-height: 0; }
+.cell { position: relative; display: block; min-width: 0; overflow: hidden; background: var(--bg, transparent); color: var(--fg, currentColor); }
+.cell > svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: currentColor; }
+
+/* ---- The poster ---- */
+.poster { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100svh; min-height: 620px; max-height: 1200px; padding-bottom: calc(var(--dock) + 8px); }
+.poster__head { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: var(--edge); align-items: end; padding: clamp(20px, 3.2vh, 40px) var(--edge) clamp(16px, 2.6vh, 30px); }
+.poster__say { font: 640 clamp(1.45rem, 2.35vw, 2.6rem)/1.08 var(--display); font-stretch: 82%; letter-spacing: -.012em; text-wrap: balance; }
+.mark { background: linear-gradient(var(--lime) 0 0) 0 88% / 100% 46% no-repeat; padding: 0 .1em; }
+.mark--b { background-image: linear-gradient(var(--lilac) 0 0); }
+.poster__meta { display: grid; gap: .1em; font-size: clamp(.98rem, 1.05vw, 1.12rem); line-height: 1.35; }
+.poster__meta div { display: grid; grid-template-columns: 4em 1fr; }
+.poster__meta dt { font: 400 1.45em/1 var(--pen); }
+.poster__name { position: relative; min-height: 0; }
+.stretch--name { height: 100%; border-block: 2px solid var(--ink); grid-template-rows: 1.08fr 1fr; }
+.stretch--name .row + .row { border-top: 2px solid var(--ink); }
+.stretch--name .cell + .cell { border-left: 2px solid var(--ink); }
+.stretch--name .cell > svg { transform: scale(.88, .9); }
+
+/* pictures sit behind A, B, D and O and show through their holes */
+.win { position: absolute; object-fit: cover; max-width: none; }
+.win--arch { left: 28%; top: 28%; width: 44%; height: 36%; object-position: 12% 50%; }
+.win--b { left: 28%; top: -9%; width: 46%; height: 124%; object-position: 52% 50%; clip-path: inset(22% 0 27%); }
+.win--d { left: 28%; top: 25%; width: 44%; height: 50%; object-position: 96% 0; }
+.win--o { left: 28%; top: 25%; width: 44%; height: 50%; object-position: 66% 0; }
+.cell--win b {
+  position: absolute; left: 0; bottom: 0; padding: .4em .6em;
+  background: var(--ink); color: var(--paper);
+  font: 700 1rem/1 var(--display); white-space: nowrap;
+  transform: translateY(101%); transition: transform .35s var(--out);
+}
+.cell--win.is-wide b, .cell--win:focus-visible b { transform: none; }
+.cell:focus-visible { outline-offset: -8px; box-shadow: none; }
+
+/* the browser inspector, following the widest letter */
+.inspect { position: absolute; inset: 0 auto auto 0; pointer-events: none; }
+.inspect i { position: absolute; inset: 5px; border: 1.5px dashed var(--ink); mix-blend-mode: normal; }
+.inspect span { position: absolute; top: 0; right: 0; padding: .35em .55em .3em; background: var(--ink); color: var(--lime); font: 600 .95rem/1 var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.seal { position: absolute; z-index: 3; left: 41.5%; top: 50%; width: clamp(96px, 10.5vw, 168px); margin: calc(clamp(96px, 10.5vw, 168px) / -2) 0 0; touch-action: pan-y; }
+.seal svg { width: 100%; overflow: visible; }
+.seal circle { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+.seal text { font: 700 22px/1 var(--display); fill: var(--ink); }
+.seal__arrows { fill: none; stroke: var(--orange); stroke-width: 15; }
+.seal__spin { transform-origin: 100px 100px; animation: spin 26s linear infinite; }
+@keyframes spin { to { rotate: 360deg; } }
+
+.poster__foot { display: flex; justify-content: space-between; align-items: center; gap: var(--edge); padding: 10px var(--edge) 12px; min-height: 58px; }
+.poster__foot .hand { display: flex; align-items: center; gap: .35em; }
+.poster__foot .hand svg { width: 34px; height: 32px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.for-touch { display: none; }
+@media (hover: none) { .for-touch { display: inline; } .for-mouse { display: none; } }
+.readout { font: 500 .98rem/1.2 var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.readout i { font-style: normal; display: inline-block; min-width: 3.7em; }
+
+@media (max-width: 1100px) { .readout { display: none; } }
+@media (max-width: 760px) {
+  .poster { min-height: 560px; padding-bottom: calc(var(--dock) + 4px); }
+  .poster__head { grid-template-columns: 1fr; gap: 14px; padding-block: 18px 16px; }
+  .poster__say { font-size: clamp(1.42rem, 6.4vw, 1.9rem); font-stretch: 74%; }
+  .poster__meta { font-size: 1rem; }
+  .poster__meta div:last-child { display: none; }
+  .stretch--name .cell + .cell, .stretch--name .row + .row { border-width: 1.5px; }
+  .seal { left: 37%; }
+  .readout { display: none; }
+  .poster__foot { min-height: 46px; padding-block: 6px; }
+  .cell--win b { font-size: .85rem; font-stretch: 70%; }
+}

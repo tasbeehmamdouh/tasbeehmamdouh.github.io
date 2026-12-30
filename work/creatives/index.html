@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- @include head -->
+    <title>Creatives agency website, case study by Tasbeeh Mamdouh</title>
+    <meta name="description" content="Case study: a rebuild of the agency’s own website in Next.js and TypeScript, with a page for every client project." />
+    <link rel="canonical" href="https://tasbeehmamdouh.github.io/work/creatives/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Creatives agency website, case study by Tasbeeh Mamdouh" />
+    <meta property="og:description" content="Case study: a rebuild of the agency’s own website in Next.js and TypeScript, with a page for every client project." />
+    <meta property="og:url" content="https://tasbeehmamdouh.github.io/work/creatives/" />
+    <meta property="og:image" content="https://tasbeehmamdouh.github.io/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/src/css/main.css" />
+  </head>
+  <body data-page="work">
+    <!-- @include letters -->
+    <!-- @include nav -->
+    <main id="main" class="case case--creatives">
+      <header class="case__head">
+        <h1 class="case__title">Creatives</h1>
+        <p class="case__kind">The agency’s own website, rebuilt. In-house project at Creative Marketing Solutions, 2026.</p>
+      </header>
+      <div class="case__hero" style="view-transition-name:shot-creatives">
+        <img src="/work/creatives-home-1374.webp" srcset="/work/creatives-home-800.webp 800w, /work/creatives-home-1374.webp 1374w" sizes="100vw" width="1374" height="868" alt="Creatives home page: a video hero under the headline The bridge that connects minds" fetchpriority="high" />
+      </div>
+
+      <section class="case__brief" aria-labelledby="brief">
+        <h2 class="hand" id="brief">what it needed</h2>
+        <p>The agency wanted to replace its current website with a new design chosen by the team lead, while the existing site stays live until the new one is approved.</p>
+        <dl>
+          <div><dt>My part</dt><dd>Built the new website</dd></div>
+          <div><dt>Built with</dt><dd>Next.js, TypeScript, Sanity, Vercel</dd></div>
+          <div><dt>See it</dt><dd><a href="https://creatives-redesign.vercel.app/">Open the preview</a><br />In review before launch.</dd></div>
+        </dl>
+      </section>
+
+      <section class="case__built" aria-labelledby="built">
+        <h2 id="built">What I built</h2>
+        <ul>
+          <li>The new site in Next.js and TypeScript, with a video hero and a strip of client logos.</li>
+          <li>A projects carousel that opens a page for each project, with its brief, the agency’s role and media.</li>
+        </ul>
+      </section>
+
+      <div class="case__pics">
+        <img class="case__pic case__pic--full" src="/work/creatives-contact-1374.webp" width="1374" height="868" loading="lazy" alt="The closing section of the Creatives site: How can we help" data-reveal />
+      </div>
+
+      <section class="case__why" aria-labelledby="why">
+        <h2 class="hand" id="why">decisions, and the reason for each</h2>
+        <div><h3>The old site cannot break.</h3><p>The content for the new site lives in a separate Sanity dataset, so restructuring it never touches the website that is live today.</p></div>
+        <div><h3>Nothing goes out unseen.</h3><p>Each change is deployed as a preview for review before anything reaches the real domain.</p></div>
+      </section>
+
+      <a class="case__next case__next--lucchi" href="/work/lucchi/"><span class="hand">next project</span><b>Lucchi</b></a>
+    </main>
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>

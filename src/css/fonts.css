@@ -1,0 +1,7 @@
+/* Only the Latin (and, for one face, Arabic) files are bundled. */
+@font-face { font-family: 'Anybody Variable'; font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; src: url('@fontsource-variable/anybody/files/anybody-latin-standard-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Familjen Grotesk Variable'; font-weight: 400 700; font-display: swap; src: url('@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Nanum Pen Script'; font-weight: 400; font-display: swap; src: url('@fontsource/nanum-pen-script/files/nanum-pen-script-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Playfair Display Variable'; font-weight: 400 900; font-display: swap; src: url('@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Plus Jakarta Sans Variable'; font-weight: 200 800; font-display: swap; src: url('@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Alexandria Variable'; font-weight: 100 900; font-display: swap; src: url('@fontsource-variable/alexandria/files/alexandria-arabic-wght-normal.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC; }

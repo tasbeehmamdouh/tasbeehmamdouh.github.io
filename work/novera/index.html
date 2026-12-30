@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- @include head -->
+    <title>Novera, case study by Tasbeeh Mamdouh</title>
+    <meta name="description" content="Case study: an Arabic-first beauty store with a React storefront, a Laravel API and a Filament admin panel." />
+    <link rel="canonical" href="https://tasbeehmamdouh.github.io/work/novera/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Novera, case study by Tasbeeh Mamdouh" />
+    <meta property="og:description" content="Case study: an Arabic-first beauty store with a React storefront, a Laravel API and a Filament admin panel." />
+    <meta property="og:url" content="https://tasbeehmamdouh.github.io/work/novera/" />
+    <meta property="og:image" content="https://tasbeehmamdouh.github.io/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/src/css/main.css" />
+  </head>
+  <body data-page="work">
+    <!-- @include letters -->
+    <!-- @include nav -->
+    <main id="main" class="case case--novera">
+      <header class="case__head">
+        <h1 class="case__title">Novera</h1>
+        <p class="case__kind">Beauty store and API. My own project, in development, 2026.</p>
+      </header>
+      <div class="case__hero" style="view-transition-name:shot-novera">
+        <img src="/work/novera-home-1585.webp" srcset="/work/novera-home-800.webp 800w, /work/novera-home-1585.webp 1585w" sizes="100vw" width="1585" height="885" alt="Novera storefront in Arabic, with perfume and skincare bottles behind the headline" fetchpriority="high" />
+      </div>
+
+      <section class="case__brief" aria-labelledby="brief">
+        <h2 class="hand" id="brief">what it needed</h2>
+        <p>A beauty shop that works properly from right to left needs more than a translated template. The catalogue, accounts, checkout and the admin team all have to work in both languages.</p>
+        <dl>
+          <div><dt>My part</dt><dd>Architecture, frontend and API</dd></div>
+          <div><dt>Built with</dt><dd>React, Vite, Tailwind CSS, Laravel 11, Filament, PostgreSQL, Redis</dd></div>
+          <div><dt>See it</dt><dd><a href="https://github.com/tasbeehmamdouh/novera-beauty">Code on GitHub</a><br />Not deployed yet. The code and the architecture records are public.</dd></div>
+        </dl>
+      </section>
+
+      <section class="case__built" aria-labelledby="built">
+        <h2 id="built">What I built</h2>
+        <ul>
+          <li>A storefront in Arabic and English with full right-to-left support, cart, checkout and user accounts.</li>
+          <li>A Laravel 11 REST API with Sanctum authentication and role-based permissions for staff.</li>
+          <li>A Filament admin panel for products, categories, orders, coupons and promotions, shipping zones, page content, and staff roles.</li>
+        </ul>
+      </section>
+
+      <div class="case__pics">
+        <img class="case__pic case__pic--wide" src="/work/novera-bridal-1440.webp" width="1440" height="900" loading="lazy" alt="The bridal planning page of Novera in Arabic" data-reveal />
+        <img class="case__pic case__pic--phone" src="/work/novera-phone-640.webp" width="640" height="1385" loading="lazy" alt="The Novera storefront on a phone" data-reveal />
+      </div>
+
+      <section class="case__why" aria-labelledby="why">
+        <h2 class="hand" id="why">decisions, and the reason for each</h2>
+        <div><h3>Decisions first, in writing.</h3><p>Eight architecture decision records cover the stack, the repository layout, the authentication guards, and how the planned recommendation features stay separate from the store.</p></div>
+        <div><h3>Room left for recommendations.</h3><p>PostgreSQL and Redis were chosen in those records, with the pgvector extension reserved for the product recommendations planned next.</p></div>
+      </section>
+
+      <a class="case__next case__next--creatives" href="/work/creatives/"><span class="hand">next project</span><b>Creatives</b></a>
+    </main>
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- @include head -->
+    <title>Lucchi Furniture, case study by Tasbeeh Mamdouh</title>
+    <meta name="description" content="Case study: a catalogue website with its own CMS for a Cairo furniture showroom. React, Vite and Sanity." />
+    <link rel="canonical" href="https://tasbeehmamdouh.github.io/work/lucchi/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Lucchi Furniture, case study by Tasbeeh Mamdouh" />
+    <meta property="og:description" content="Case study: a catalogue website with its own CMS for a Cairo furniture showroom. React, Vite and Sanity." />
+    <meta property="og:url" content="https://tasbeehmamdouh.github.io/work/lucchi/" />
+    <meta property="og:image" content="https://tasbeehmamdouh.github.io/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/src/css/main.css" />
+  </head>
+  <body data-page="work">
+    <!-- @include letters -->
+    <!-- @include nav -->
+    <main id="main" class="case case--lucchi">
+      <header class="case__head">
+        <h1 class="case__title">Lucchi</h1>
+        <p class="case__kind">Catalogue website with its own CMS. Client project at Creative Marketing Solutions, 2026.</p>
+      </header>
+      <div class="case__hero" style="view-transition-name:shot-lucchi">
+        <img src="/work/lucchi-home-1600.webp" srcset="/work/lucchi-home-800.webp 800w, /work/lucchi-home-1600.webp 1600w" sizes="100vw" width="1600" height="1000" alt="Lucchi Furniture home page with a curved sofa under the headline Timeless furniture, thoughtfully made" fetchpriority="high" />
+      </div>
+
+      <section class="case__brief" aria-labelledby="brief">
+        <h2 class="hand" id="brief">what they needed</h2>
+        <p>The showroom wanted its collections online with real product pages, and wanted to add pieces, change prices and edit page text by itself after handover.</p>
+        <dl>
+          <div><dt>My part</dt><dd>Built the website and set up its CMS</dd></div>
+          <div><dt>Built with</dt><dd>React, Vite, Framer Motion, Sanity, Vercel</dd></div>
+          <div><dt>See it</dt><dd><a href="https://lucchi-eg.com/">Live site</a> <a href="https://github.com/CreativeDevTeam1/lucchi-website">Code on GitHub</a></dd></div>
+        </dl>
+      </section>
+
+      <section class="case__built" aria-labelledby="built">
+        <h2 id="built">What I built</h2>
+        <ul>
+          <li>A responsive catalogue with collection pages, product pages with image galleries, a scroll-linked video hero and WhatsApp contact.</li>
+          <li>Content types in Sanity Studio for pieces, collections, the home, about and contact pages and site settings, with optional prices and discounts per piece.</li>
+          <li>Contact details that only appear on the site once the client marks them as confirmed.</li>
+        </ul>
+      </section>
+
+      <div class="case__pics">
+        <img class="case__pic case__pic--wide" src="/work/lucchi-piece-1374.webp" width="1374" height="868" loading="lazy" alt="A Lucchi product page: gallery, price with discount, code, dimensions and materials" data-reveal />
+        <img class="case__pic case__pic--phone" src="/work/lucchi-phone-640.webp" width="640" height="1385" loading="lazy" alt="The Lucchi home page on a phone" data-reveal />
+      </div>
+
+      <section class="case__why" aria-labelledby="why">
+        <h2 class="hand" id="why">decisions, and the reason for each</h2>
+        <div><h3>The browser never calls the CMS.</h3><p>Content is pulled from Sanity at build time into a JSON snapshot. If Sanity is unreachable, the build still succeeds from the last snapshot.</p></div>
+        <div><h3>Publishing an edit publishes the site.</h3><p>A Sanity webhook calls a Vercel deploy hook, so a published edit goes live on its own. It only listens to content types, so uploading a picture does not start a deployment.</p></div>
+      </section>
+
+      <a class="case__next case__next--omraa" href="/work/omraa/"><span class="hand">next project</span><b>Omraa Al Qomash</b></a>
+    </main>
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>
